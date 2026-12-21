@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   🎨 رنگ‌های سایت — تنها جایی که لازم است برای تغییر رنگ‌ها ویرایش کنید
+   مقدار هر رنگ به‌صورت «R G B» (با فاصله، بدون ویرگول) نوشته می‌شود.
+   نمونه: #FAF6F1  ⟵  250 246 241
+   ========================================================================== */
+:root {
+  --color-cream: 250 246 241; /* #FAF6F1  پس‌زمینه اصلی */
+  --color-pale: 234 221 209; /* #EADDD1  پس‌زمینه روشن / حاشیه */
+  --color-milk: 181 142 117; /* #B58E75  تأکیدی */
+  --color-chocolate: 75 48 40; /* #4B3028  رنگ اصلی */
+  --color-ink: 48 34 29; /* #30221D  متن / هاور */
+
+  /* متن و سطوح */
+  --color-muted: 116 96 85; /* #746055  متن کم‌رنگ */
+  --color-muted-strong: 102 81 71; /* #665147 */
+  --color-surface: 240 233 225; /* #F0E9E1  سطح کارت‌ها */
+  --color-card: 248 245 241; /* #F8F5F1  کارت محصول */
+  --color-footer-text: 248 244 238; /* #F8F4EE  نوار پایین فوتر */
+
+  /* نوار قیمت طلا */
+  --color-gold: 219 183 145; /* #DBB791 */
+  --color-success: 164 200 170; /* #A4C8AA */
+
+  /* بنر تبلیغاتی */
+  --color-accent: 148 112 82; /* #947052 */
+  --color-promo-from: 243 232 220; /* #F3E8DC */
+  --color-promo-to: 232 213 199; /* #E8D5C7 */
+  --color-promo-mobile-top: 234 215 201; /* #EAD7C9 */
+
+  /* خبرنامه */
+  --color-newsletter: 152 108 83; /* #986C53 */
+  --color-newsletter-text: 255 245 235; /* #FFF5EB */
+
+  /* گرادیان طلایی (تصویر خبرنامه) */
+  --color-gold-light: 255 240 189; /* #FFF0BD */
+  --color-gold-mid: 213 167 90; /* #D5A75A */
+  --color-gold-deep: 154 98 46; /* #9A622E */
+  --color-gold-end: 248 223 157; /* #F8DF9D */
+  --color-gold-soft: 246 223 175; /* #F6DFAF */
+}
+
+body { 
+  font-family: var(--font-fa), sans-serif;
+}
+
+@layer base {
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply min-w-0 overflow-x-clip bg-cream font-sans text-ink antialiased;
+  }
+  :where(a, button, input, select, summary):focus-visible {
+    outline: 2px solid rgb(var(--color-chocolate));
+    outline-offset: 5px;
+  }
+}
+
+@layer components {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* انتخاب (select) با فلش سفارشی */
+  .select-field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234B3028' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+  }
+
+  /* چک‌باکس سفارشی فیلترها */
+  .check {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border-radius: 6px;
+    border: 1.5px solid rgb(var(--color-milk));
+    background: rgb(var(--color-cream));
+  }
+  .check:checked {
+    background: rgb(var(--color-chocolate));
+    border-color: rgb(var(--color-chocolate));
+  }
+  .check:checked::after {
+    content: '';
+    width: 9px;
+    height: 5px;
+    border: 2px solid rgb(var(--color-cream));
+    border-top: 0;
+    border-right: 0;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+}
+
+@layer utilities {
+  /* ماسک موج‌دار بخش «دسته‌ها» در موبایل */
+  @media (max-width: 767.98px) {
+    .mask-wavy {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cpath d='M0 25 C95 25 135 0 230 9 S345 34 400 6 V469 C315 497 262 478 177 478 S55 503 0 482 Z' fill='black'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cpath d='M0 25 C95 25 135 0 230 9 S345 34 400 6 V469 C315 497 262 478 177 478 S55 503 0 482 Z' fill='black'/%3E%3C/svg%3E");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+  }
+}
+
+/* ---------- انیمیشن ورود هنگام اسکرول (components/Reveal.jsx) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-up,
+  .reveal-zoom,
+  .reveal-slide {
+    animation-duration: 1000ms;
+    animation-timing-function: cubic-bezier(0.22, 0.75, 0.25, 1);
+    animation-fill-mode: both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-up {
+    animation-name: sadaf-enter;
+  }
+  .reveal-zoom {
+    animation-name: sadaf-zoom;
+    animation-duration: 850ms;
+  }
+  .reveal-slide {
+    animation-name: sadaf-slide;
+  }
+  @keyframes sadaf-enter {
+    from { opacity: 0; translate: 0 42px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes sadaf-zoom {
+    from { opacity: 0; scale: 0.72; }
+    to { opacity: 1; scale: 1; }
+  }
+  @keyframes sadaf-slide {
+    from { opacity: 0; translate: 22px 0; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @media (min-width: 600px) {
+    @keyframes sadaf-enter {
+      from { opacity: 0; translate: 0 65px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes sadaf-slide {
+      from { opacity: 0; translate: 48px 0; }
+      to { opacity: 1; translate: 0 0; }
+    }
+  }
+}
