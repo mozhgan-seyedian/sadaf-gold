@@ -5,8 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setQty, remove } from '../redux/features/cart/cartSlice';
-import { showMessage } from '../redux/features/message/messageSlice';
+import { setQty, remove } from '../redux/cartSlice';
+import { showMessage } from '../redux/messageSlice';
 import { getProduct } from '@/lib/data';
 import { fa } from '@/lib/format';
 

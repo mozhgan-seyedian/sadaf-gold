@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { login } from '@/app/redux/features/auth/authSlice';
+import { login } from '@/app/redux/authSlice';
 import { fa } from '@/lib/format';
 import { Shield } from 'lucide-react';
 

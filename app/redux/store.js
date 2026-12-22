@@ -1,9 +1,9 @@
 
 import { configureStore } from '@reduxjs/toolkit';
 
-import cartReducer from './features/cart/cartSlice';
-import authReducer from './features/auth/authSlice';
-import messageReducer from './features/message/messageSlice';
+import cartReducer from './cartSlice';
+import authReducer from './authSlice';
+import messageReducer from './messageSlice';
 
 export const makeStore = () => {
   return configureStore({

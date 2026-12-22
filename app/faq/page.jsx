@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import FaqExplorer from '@/components/faq/FaqExplorer';
 import { GROUPS } from '@/lib/faq';
+import Breadcrumbs from '@/components/extra/Breadcrumbs';
 
 export const metadata = {
   title: 'پرسش‌های متداول',
@@ -20,11 +21,7 @@ export default function FaqPage() {
     <main className="px-[5%] pb-16 sm:px-[6%] sm:pt-1.5">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav aria-label="مسیر صفحه" className="mb-4 mt-0.5 flex gap-2 text-[10px] text-muted sm:mb-6 sm:text-[11px]">
-        <Link href="/" className="hover:text-chocolate hover:underline">خانه</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page" className="text-chocolate">پرسش‌های متداول</span>
-      </nav>
+      <Breadcrumbs items={[{ label: 'خانه', href: '/' }, { label: 'پرسش‌های متداول' }]} />
 
       <h1 id="faq-title" className="mb-3 text-3xl font-normal text-chocolate text-center py-8">
         پرسش‌های متداول

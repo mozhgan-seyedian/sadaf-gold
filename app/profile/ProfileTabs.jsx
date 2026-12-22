@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { LayoutList, LogOut, MapPinHouse, UserRound } from 'lucide-react';
 import ConfirmBox from '@/components/extra/ConfirmBox';
-import { logOut } from '../redux/features/auth/authSlice'
+import { logOut } from '../redux/authSlice'
 
 // کاربر نمونه — با اطلاعات واقعی کاربر لاگین‌شده جایگزین شود
 const USER = { name: 'سارا احمدی', phone: '۰۹۱۲۳۴۵۶۷۸۹' };

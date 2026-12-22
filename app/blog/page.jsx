@@ -2,9 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CATEGORIES, POSTS } from '@/lib/blog';
 import { fa } from '@/lib/format';
+import Breadcrumbs from '@/components/extra/Breadcrumbs';
 
 export const metadata = {
-  title: 'مجله صدف',
+  title: 'مقاله‌ها',
   description: 'مقاله‌ها و راهنمای خرید، شناخت و نگهداری از طلا.',
 };
 
@@ -12,23 +13,14 @@ export default async function BlogPage({ searchParams }) {
   const { category } = await searchParams;
   const active = CATEGORIES.includes(category) ? category : '';
   const list = active ? POSTS.filter((p) => p.category === active) : POSTS;
-
-  // وقتی فیلتر نیست، اولین مقاله به‌صورت بزرگ نمایش داده می‌شود
   const [featured, ...rest] = active ? [null, ...list] : list;
-
-  const chip =
-    'inline-flex min-h-10 shrink-0 items-center rounded-[30px] border px-4 text-xs transition-colors';
+  const chip = 'inline-flex min-h-10 shrink-0 items-center rounded-[30px] border px-4 text-xs transition-colors';
 
   return (
     <main className="px-[5%] pb-14 sm:px-[6%] sm:pt-1.5">
-      <nav aria-label="مسیر صفحه" className="mb-3 mt-0.5 flex gap-2 text-[10px] text-muted sm:my-1.5 sm:mb-[18px] sm:text-[11px]">
-        <Link href="/" className="hover:text-chocolate hover:underline">خانه</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page" className="text-chocolate">مجله صدف</span>
-      </nav>
+      <Breadcrumbs items={[{ label: 'خانه', href: '/' }, { label: 'بلاگ' }]} />
 
       <header className="mb-6 text-center sm:mb-8">
-        {/* <p className="mb-2 text-[10px] tracking-[.5px] text-chocolate">دانستنی‌های دنیای طلا</p> */}
         <h1 className="text-[28px] font-normal leading-[1.5] text-chocolate sm:text-[clamp(30px,3vw,44px)]">مجله صدف</h1>
         <p className="mt-1 text-xs text-muted sm:text-[13px]">زیبایی در انتخاب آگاهانه</p>
       </header>

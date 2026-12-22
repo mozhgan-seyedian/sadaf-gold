@@ -4,7 +4,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { hideMessage } from '../../app/redux/features/message/messageSlice';
+import { hideMessage } from '../../app/redux/messageSlice';
 
 export default function CartMessage() {
   const dispatch = useDispatch();

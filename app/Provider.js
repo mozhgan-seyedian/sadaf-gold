@@ -6,9 +6,9 @@ import { Provider, useDispatch, useSelector } from 'react-redux';
 
 import { makeStore } from './redux/store';
 
-import { hydrateCart } from './redux/features/cart/cartSlice';
+import { hydrateCart } from './redux/cartSlice';
 
-import { hydrateAuth} from './redux/features/auth/authSlice'
+import { hydrateAuth} from './redux/authSlice'
 
 import CartMessage from '../components/extra/CartMessage';
 

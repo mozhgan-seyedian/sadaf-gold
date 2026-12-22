@@ -1,14 +1,11 @@
 import Link from 'next/link';
 import { fa } from '@/lib/format';
+import Breadcrumbs from './Breadcrumbs';
 
 export default function LegalPage({ title, intro, updated, sections }) {
   return (
     <main className="px-[5%] pb-16 sm:px-[6%] sm:pt-1.5">
-      <nav aria-label="مسیر صفحه" className="mb-4 mt-0.5 flex gap-2 text-[10px] text-muted sm:mb-6 sm:text-[11px]">
-        <Link href="/" className="hover:text-chocolate hover:underline">خانه</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page" className="text-chocolate">{title}</span>
-      </nav>
+      <Breadcrumbs items={[{ label: 'خانه', href: '/' }, { label: title }]} />
 
       <header className="mb-8 max-w-[40em] sm:mb-12">
         <h1 className="mb-3 text-[32px] font-normal leading-[1.4] text-chocolate sm:text-[clamp(40px,4.2vw,60px)]">{title}</h1>

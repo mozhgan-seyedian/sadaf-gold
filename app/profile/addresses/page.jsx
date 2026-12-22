@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { showMessage } from '../../redux/features/message/messageSlice';
+import { showMessage } from '../../redux/messageSlice';
 import { btnOutline, btnSolid, EmptyState, Field, inputCls, PageTitle } from '../ProfileUI';
 import { Edit, Plus, Trash, MapPinHouse, X } from 'lucide-react';
 import { useDispatch } from 'react-redux';

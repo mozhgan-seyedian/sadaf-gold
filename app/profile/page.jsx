@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { showMessage } from '../redux/features/message/messageSlice';
+import { showMessage } from '../redux/messageSlice';
 import { btnSolid, Field, inputCls, PageTitle } from './ProfileUI';
 import { useDispatch } from 'react-redux';
 

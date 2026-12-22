@@ -1,3 +1,4 @@
+import Breadcrumbs from '@/components/extra/Breadcrumbs';
 import { Check } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -16,11 +17,7 @@ const PROMISES = [
 export default function AboutPage() {
   return (
     <main className="px-[5%] pb-16 sm:px-[6%] sm:pt-1.5">
-      <nav aria-label="مسیر صفحه" className="mb-4 mt-0.5 flex gap-2 text-[10px] text-muted sm:mb-6 sm:text-[11px]">
-        <Link href="/" className="hover:text-chocolate hover:underline">خانه</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page" className="text-chocolate">درباره ما</span>
-      </nav>
+      <Breadcrumbs items={[{ label: 'خانه', href: '/' }, { label: 'درباره ما' }]} />
  
       {/* معرفی */}
       <section aria-labelledby="about-title" className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-16">

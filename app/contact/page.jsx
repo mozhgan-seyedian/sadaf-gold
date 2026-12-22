@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
 import ContactForm from '@/components/contact/ContactForm';
+import Breadcrumbs from '@/components/extra/Breadcrumbs';
 
 export const metadata = {
   title: 'تماس با ما',
@@ -18,11 +19,7 @@ const CONTACTS = [
 export default function ContactPage() {
   return (
     <main className="px-[5%] pb-16 sm:px-[6%] sm:pt-1.5">
-      <nav aria-label="مسیر صفحه" className="mb-4 mt-0.5 flex gap-2 text-[10px] text-muted sm:mb-6 sm:text-[11px]">
-        <Link href="/" className="hover:text-chocolate hover:underline">خانه</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page" className="text-chocolate">تماس با ما</span>
-      </nav>
+      <Breadcrumbs items={[{ label: 'خانه', href: '/' }, { label: 'تماس با‌ما' }]} />
 
       <header className="mb-10 max-w-[40em] sm:mb-14">
         <h1 className="mb-3 text-[34px] font-normal leading-[1.4] text-chocolate sm:text-[clamp(42px,4.4vw,64px)]">تماس با ما</h1>
