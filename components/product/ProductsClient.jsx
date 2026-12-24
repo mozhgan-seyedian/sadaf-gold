@@ -6,7 +6,7 @@ import Breadcrumbs from '../extra/Breadcrumbs';
 import ProductCard from './ProductCard';
 import { CATS, GENDERS, PRODUCTS } from '@/lib/data';
 import { fa } from '@/lib/format';
-import { Filter, Gem, X } from 'lucide-react';
+import { Filter, Gem } from 'lucide-react';
  
 const MIN_PRICE = 10e6;
 const MAX_PRICE = 80e6;
@@ -23,11 +23,9 @@ const SORTERS = {
   'price-desc': (a, b) => b.p - a.p,
 };
  
-const btnBase =
-  'inline-flex min-h-12 items-center justify-center gap-3 rounded-[40px] px-7 text-[13px] transition active:scale-[.98]';
-const btnSolid = `${btnBase} bg-chocolate text-cream hover:bg-ink`;
-const chipBase =
-  'inline-flex items-center gap-2 min-h-9 rounded-[30px] border border-chocolate/[.22] px-3.5 text-[11px] text-chocolate transition-colors hover:bg-pale';
+const btnBase   = 'inline-flex min-h-12 items-center justify-center gap-3 rounded-[40px] px-7 text-[13px] transition active:scale-[.98]';
+const btnSolid  = `${btnBase} bg-chocolate text-cream hover:bg-ink`;
+const chipBase  = 'inline-flex items-center gap-2 min-h-9 rounded-[30px] border border-chocolate/[.22] px-3.5 text-[11px] text-chocolate transition-colors hover:bg-pale';
  
 /**
  * همه‌ی فیلترها در آدرس نگه داشته می‌شوند (آدرس = تنها منبع حقیقت):
@@ -284,7 +282,7 @@ export default function ProductsClient() {
               items.map((p) => <ProductCard key={p.id} p={p} />)
             ) : (
               <div className="col-span-full rounded-[30px] bg-surface px-5 py-[60px] text-center">
-                <Gem size={40} className="mx-auto text-milk" />
+                <Gem size={40} strokeWidth={1} className="mx-auto text-milk" />
                 <h2 className="mb-1.5 mt-2.5 text-lg font-normal">محصولی با این فیلترها پیدا نشد</h2>
                 <p className="mb-[18px] text-xs text-muted">یکی از فیلترها را بردارید یا قیمت را بالاتر ببرید.</p>
                 <button type="button" onClick={reset} className={btnSolid}>پاک‌کردن فیلترها</button>

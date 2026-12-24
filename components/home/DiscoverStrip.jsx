@@ -5,19 +5,12 @@ import Link from 'next/link';
 import Reveal from './Reveal';
 import { OutlineLink } from './SectionHeading';
 import { MoveLeft } from 'lucide-react';
-import React, { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
 
 const Items = [
-  { label: 'انگشتر', category: 'ring', img: 'ring' },
-  { label: 'گردنبند', category: 'necklace', img: 'necklace' },
-  { label: 'دستبند', category: 'bracelet', img: 'bracelet' },
-  { label: 'گوشواره', category: 'earring', img: 'jewelry' },
-  { label: 'نیم‌ست', category: 'half-set', img: 'necklace' },
-  { label: 'النگو', category: 'bangle', img: 'bracelet' },
   { label: 'انگشتر', category: 'ring', img: 'ring' },
   { label: 'گردنبند', category: 'necklace', img: 'necklace' },
   { label: 'دستبند', category: 'bracelet', img: 'bracelet' },
@@ -32,18 +25,10 @@ const Radii = [
   '46% 54% 40% 60% / 59% 44% 56% 41%',
   '59% 41% 47% 53% / 46% 61% 39% 54%',
   '48% 52% 56% 44% / 42% 57% 43% 58%',
-  '58% 42% 45% 55% / 55% 46% 54% 45%',
-  '43% 57% 49% 51% / 54% 40% 60% 46%',
-  '56% 44% 59% 41% / 43% 56% 44% 57%',
-  '46% 54% 40% 60% / 59% 44% 56% 41%',
-  '59% 41% 47% 53% / 46% 61% 39% 54%',
-  '48% 52% 56% 44% / 42% 57% 43% 58%',
-  '58% 42% 45% 55% / 55% 46% 54% 45%',
+  '58% 42% 45% 55% / 55% 46% 54% 45%'
 ];
 
 export default function DiscoverStrip() {
-  const [ready, setReady] = useState(false);
-
   return (
     <section
       aria-labelledby="discover-title"
@@ -74,49 +59,50 @@ export default function DiscoverStrip() {
       </Reveal>
 
       <div className="min-w-0 w-full flex-1">
-        <Swiper
-          dir="rtl"
-          onSwiper={() => setReady(true)}
-          watchOverflow
-          grabCursor
-          slidesPerView={2}
-          spaceBetween={8}
-          breakpoints={{
-            380:  { slidesPerView: 3,   spaceBetween: 12 },
-            768: { slidesPerView: 4, spaceBetween: 14 },
-            1280: { slidesPerView: 5, spaceBetween: 16 },
-            1536: { slidesPerView: 7,   spaceBetween: 15 },
-          }}
-          className={`w-full transition-opacity duration-300 ${ready ? 'opacity-100' : 'opacity-0'}`}
-        >
-          {Items.map((it, i) => (
-            <SwiperSlide key={`${it.category}-${i}`} className="!h-auto px-1 py-2">
-              <Reveal variant="zoom" delay={Math.min(i, 5) * 120} className="text-center">
-                <Link
-                  href={`/products?category=${it.category}`}
-                  className="block min-w-0 text-center focus-visible:rounded-xl focus-visible:outline-cream"
-                >
-                  <div
-                    className="relative mx-auto aspect-square w-[calc(100%-10px)] max-w-[120px] overflow-hidden bg-pale
-                      shadow-[0_0_0_5px_rgb(var(--color-chocolate)),0_0_0_6px_rgb(var(--color-milk)/.25)]"
-                    style={{ borderRadius: Radii[i % Radii.length] }}
-                  >
-                    <Image
-                      src={`/images/${it.img}.jpg`}
-                      alt=""
-                      fill
-                      sizes="120px"
-                      className={`object-cover transition-transform duration-300 hover:scale-110 ${
-                        i === 5 ? 'object-[50%_70%]' : ''
-                      }`}
-                    />
-                  </div>
-                  <h3 className="mb-[3px] mt-3.5 text-xs font-normal md:text-[13px]">{it.label}</h3>
-                </Link>
-              </Reveal>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+      <Swiper
+        dir="rtl"
+        watchOverflow
+        grabCursor
+        slidesPerView={2}
+        spaceBetween={8}
+        breakpoints={{
+          380: { slidesPerView: 3, spaceBetween: 12 },
+          768: { slidesPerView: 4, spaceBetween: 14 },
+          1280: { slidesPerView: 5, spaceBetween: 16 },
+          1536: { slidesPerView: 7, spaceBetween: 15 },
+        }}
+        className="w-full"
+      >
+        {Items.map((it, i) => (
+          <SwiperSlide
+            key={it.category}
+            className="!h-auto px-1 py-2"
+          >
+            <Link
+              href={`/products?category=${it.category}`}
+              className="block min-w-0 text-center focus-visible:rounded-xl focus-visible:outline-cream"
+            >
+              <div
+                className="relative mx-auto aspect-square w-[calc(100%-10px)] max-w-[120px] overflow-hidden bg-pale
+                  shadow-[0_0_0_5px_rgb(var(--color-chocolate)),0_0_0_6px_rgb(var(--color-milk)/.25)]"
+                style={{ borderRadius: Radii[i % Radii.length] }}
+              >
+                <Image
+                  src={`/images/${it.img}.jpg`}
+                  alt=""
+                  fill
+                  sizes="120px"
+                  className="object-cover transition-transform duration-300 hover:scale-110"
+                />
+              </div>
+
+              <h3 className="mb-[3px] mt-3.5 text-xs font-normal md:text-[13px]">
+                {it.label}
+              </h3>
+            </Link>
+          </SwiperSlide>
+        ))}
+      </Swiper>
 
         {/* موبایل: زیر اسلایدر */}
         <div className="mt-5 flex justify-center md:hidden">
