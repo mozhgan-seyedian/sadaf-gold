@@ -25,7 +25,7 @@ export const metadata = {
 
 function getDate(date) {
   if (!date) return "";
-
+  
   return dayjs(date)
     .calendar("jalali")
     .locale("fa")

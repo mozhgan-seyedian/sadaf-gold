@@ -1,26 +1,8 @@
-'use client';
+"use client";
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-
-/* ---------- داده منو: اینجا ویرایش کنید ---------- */
-const SUB = [
-  ['انگشتر', 'ring'],
-  ['گردنبند', 'necklace'],
-  ['دستبند', 'bracelet'],
-  ['گوشواره', 'earring'],
-  ['نیم‌ست', 'half-set'],
-  ['النگو', 'bangle'],
-];
-
-const MENU = [
-  { label: 'زنانه', gender: 'women' },
-  { label: 'مردانه', gender: 'men' },
-  { label: 'بچگانه', gender: 'kids' },
-  { label: 'پیشنهادهای ویژه', href: '/products?sort=popular' },
-  { label: 'بلاگ', href: '/blog' },
-];
 
 const Chevron = ({ className = '' }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
@@ -28,7 +10,7 @@ const Chevron = ({ className = '' }) => (
   </svg>
 );
 
-export default function MobileMenu() {
+export default function MobileMenu({categories}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(null);
@@ -46,8 +28,6 @@ export default function MobileMenu() {
       document.body.style.overflow = '';
     };
   }, [open]);
-
-  const row = 'flex min-h-12 w-full items-center justify-between rounded-xl px-3 text-[15px] transition-colors hover:bg-pale focus-visible:bg-pale';
 
   return (
     <>
@@ -99,46 +79,47 @@ export default function MobileMenu() {
 
           {/* لیست */}
           <nav aria-label="منوی موبایل" className="flex-1 overflow-y-auto overscroll-contain px-3 py-3 pb-[calc(20px+env(safe-area-inset-bottom))]">
-            {MENU.map((item) =>
-              item.gender ? (
-                <div key={item.gender} className="border-b border-pale/70 last:border-0">
-                  <button
-                    type="button"
-                    aria-expanded={expanded === item.gender}
-                    onClick={() => setExpanded(expanded === item.gender ? null : item.gender)}
-                    className={row}
-                  >
-                    {item.label}
-                    <Chevron className={`text-milk transition-transform duration-200 ${expanded === item.gender ? 'rotate-180' : ''}`} />
-                  </button>
+            {categories.map((item) =>
+              <div key={item.id} className="border-b border-pale/70 last:border-0">
+                <button
+                  type="button"
+                  aria-expanded={expanded === item.slug}
+                  onClick={() => setExpanded(expanded === item.slug ? null : item.slug)}
+                  className="flex min-h-12 w-full items-center justify-between px-3 text-[15px] transition-colors hover:bg-pale focus-visible:bg-pale"
+                >
+                  {item.name}
+                  <Chevron className={`text-milk transition-transform duration-200 ${expanded === item.slug ? 'rotate-180' : ''}`} />
+                </button>
 
-                  {/* زیرمنوی بازشونده */}
-                  <div className={`grid transition-[grid-template-rows] duration-300 ${expanded === item.gender ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
-                    <div className="overflow-hidden">
-                      <div className="mb-2 mr-3 grid border-r-2 border-pale pr-2">
-                        <Link href={`/products?gender=${item.gender}`} tabIndex={expanded === item.gender ? 0 : -1} className="flex min-h-11 items-center rounded-lg px-3 text-sm text-chocolate hover:bg-pale">
-                          همه‌ی {item.label}
+                {/* زیرمنوی بازشونده */}
+                <div className={`grid transition-[grid-template-rows] duration-300 ${expanded === item.slug ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                  <div className="overflow-hidden">
+                    <div className="mb-2 mr-3 grid border-r-2 border-pale pr-2">
+                      <Link href={`/products?gender=${item.slug}`} tabIndex={expanded === item.slug ? 0 : -1} className="flex min-h-11 items-center rounded-lg px-3 text-sm text-chocolate hover:bg-pale">
+                        همه‌ی {item.name}
+                      </Link>
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.id}
+                          href={`/products?gender=${item.slug}&category=${child.slug}`}
+                          tabIndex={expanded === item.slug ? 0 : -1}
+                          className="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted hover:bg-pale hover:text-chocolate"
+                        >
+                          {child.name}
                         </Link>
-                        {SUB.map(([label, cat]) => (
-                          <Link
-                            key={cat}
-                            href={`/products?gender=${item.gender}&category=${cat}`}
-                            tabIndex={expanded === item.gender ? 0 : -1}
-                            className="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted hover:bg-pale hover:text-chocolate"
-                          >
-                            {label}
-                          </Link>
-                        ))}
-                      </div>
+                      ))}
                     </div>
                   </div>
                 </div>
-              ) : (
-                <Link key={item.label} href={item.href} className={`${row} border-b border-pale/70 last:border-0`}>
-                  {item.label}
-                </Link>
-              )
+              </div>
             )}
+            <Link href="/products?sort=popular" className="flex min-h-12 w-full items-center justify-between px-3 text-[15px] transition-colors hover:bg-pale focus-visible:bg-pale border-b border-pale/70 last:border-0">
+              پیشنهادهای ویژه
+            </Link>
+
+            <Link href="/blog" className="flex min-h-12 w-full items-center justify-between px-3 text-[15px] transition-colors hover:bg-pale focus-visible:bg-pale">
+              بلاگ
+            </Link>
           </nav>
         </aside>
       </div>

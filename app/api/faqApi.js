@@ -32,6 +32,6 @@ export async function fetchFaqItems() {
             error
         );
 
-        return null;
+        return [];
     }
 }

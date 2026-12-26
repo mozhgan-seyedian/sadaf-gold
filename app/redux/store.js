@@ -10,7 +10,7 @@ export const makeStore = () => {
     reducer: {
       cart: cartReducer,
       auth: authReducer,
-      message: messageReducer,
+      message: messageReducer
     },
   });
 };

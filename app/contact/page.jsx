@@ -2,21 +2,16 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
 import ContactForm from '@/components/contact/ContactForm';
 import Breadcrumbs from '@/components/extra/Breadcrumbs';
+import { fetchSiteInfo } from '../api/siteApi';
 
 export const metadata = {
   title: 'تماس با ما',
   description: 'راه‌های ارتباط با جواهری صدف؛ تلفن، ایمیل، نشانی و فرم پیام.',
 };
 
-// اطلاعات نمونه — با اطلاعات واقعی جایگزین کنید
-const CONTACTS = [
-  { icon: Phone, label: 'تلفن', value: '۰۲۱-۱۲۳۴۵۶۷۸', href: 'tel:+982112345678', ltr: true },
-  { icon: Mail, label: 'ایمیل', value: 'info@sadaf-jewelry.ir', href: 'mailto:info@sadaf-jewelry.ir', ltr: true },
-  { icon: MapPin, label: 'نشانی', value: 'تهران، خیابان ولیعصر، پلاک ۱۲۰' },
-  { icon: Clock, label: 'ساعت کاری', value: 'شنبه تا پنجشنبه، ۱۰ تا ۲۰' },
-];
+export default async function ContactPage() {
+  const siteInfo = await fetchSiteInfo();
 
-export default function ContactPage() {
   return (
     <main className="px-[5%] pb-16 sm:px-[6%] sm:pt-1.5">
       <Breadcrumbs items={[{ label: 'خانه', href: '/' }, { label: 'تماس با‌ما' }]} />
@@ -32,23 +27,57 @@ export default function ContactPage() {
         {/* راه‌های ارتباطی */}
         <section aria-label="راه‌های ارتباطی">
           <ul className="divide-y divide-chocolate/[.12]">
-            {CONTACTS.map(({ icon: Icon, label, value, href, ltr }) => (
-              <li key={label} className="flex items-center gap-4 py-5 first:pt-0">
+            {siteInfo?.phone && (
+              <li className="flex items-center gap-4 py-5 first:pt-0">
                 <span className="grid size-12 shrink-0 place-items-center rounded-full border border-chocolate/[.22] text-milk">
-                  <Icon size={20} strokeWidth={1.4} />
+                  <Phone size={20} strokeWidth={1.4} />
                 </span>
                 <div className="min-w-0">
-                  <p className="mb-0.5 text-[12px] text-muted">{label}</p>
-                  {href ? (
-                    <a href={href} className="block text-[16px] text-chocolate hover:underline hover:decoration-milk hover:underline-offset-8">
-                      {ltr ? <bdi dir="ltr">{value}</bdi> : value}
+                  <p className="mb-0.5 text-[12px] text-muted">تلفن</p>
+                    <a href={`tel:${siteInfo?.phone}`} className="block text-[16px] text-chocolate">
+                      {siteInfo?.phone}
                     </a>
-                  ) : (
-                    <p className="text-[16px] leading-[1.9] text-chocolate">{value}</p>
-                  )}
                 </div>
               </li>
-            ))}
+            )}
+
+            {siteInfo?.email && (
+              <li className="flex items-center gap-4 py-5 first:pt-0">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-chocolate/[.22] text-milk">
+                  <Mail size={20} strokeWidth={1.4} />
+                </span>
+                <div className="min-w-0">
+                  <p className="mb-0.5 text-[12px] text-muted">ایمیل</p>
+                    <a href={`mailto:${siteInfo?.email}`} className="block text-[16px] text-chocolate">
+                      {siteInfo?.email}
+                    </a>
+                </div>
+              </li>
+            )}
+
+            {siteInfo?.address && (
+              <li className="flex items-center gap-4 py-5 first:pt-0">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-chocolate/[.22] text-milk">
+                  <MapPin size={20} strokeWidth={1.4} />
+                </span>
+                <div className="min-w-0">
+                  <p className="mb-0.5 text-[12px] text-muted">نشانی</p>
+                  <p className="text-[16px] leading-[1.9] text-chocolate">{siteInfo?.address}</p>
+                </div>
+              </li>
+            )}
+
+            {siteInfo?.workingHours && (
+              <li className="flex items-center gap-4 py-5 first:pt-0">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-chocolate/[.22] text-milk">
+                  <Clock size={20} strokeWidth={1.4} />
+                </span>
+                <div className="min-w-0">
+                  <p className="mb-0.5 text-[12px] text-muted">ساعت کاری</p>
+                  <p className="text-[16px] leading-[1.9] text-chocolate">{siteInfo?.workingHours}</p>
+                </div>
+              </li>
+            )}
           </ul>
           <p className="mt-6 rounded-2xl bg-surface px-5 py-4 text-[12px] leading-[2] text-muted">
             برای پیگیری سفارش، شماره‌ی سفارش را همراه پیام بفرستید تا سریع‌تر پاسخ بگیرید.
